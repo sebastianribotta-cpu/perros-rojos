@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perros Rojos · Música en Vivo · Cumbia y Cuarteto</title>
+<meta name="description" content="Perros Rojos — banda de cumbia y cuarteto en vivo. Contrataciones por Instagram @perros_rojos.">
+<link rel="icon" type="image/png" href="assets/isotipo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rojo:#e8201a;
+    --rojo-oscuro:#a31210;
+    --negro:#0a0a0f;
+    --negro-2:#12121a;
+    --negro-3:#1a1a26;
+    --blanco:#f5f5f5;
+    --gris:#9a9aa8;
+    --cian:#2ee6ff;
+    --violeta:#b44cff;
+    --naranja:#ff8c2e;
+    --verde:#2effa0;
+    --amarillo:#ffd92e;
+    --rosa:#ff2e7e;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--negro);
+    color:var(--blanco);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.bebas{font-family:'Bebas Neue',sans-serif;letter-spacing:.04em}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:.6rem 1.5rem;
+    background:rgba(10,10,15,.85);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(232,32,26,.25);
+  }
+  nav .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--blanco)}
+  nav .brand img{height:42px}
+  nav .brand span{font-family:'Bebas Neue';font-size:1.4rem;color:var(--rojo)}
+  nav ul{display:flex;gap:1.4rem;list-style:none}
+  nav ul a{color:var(--blanco);text-decoration:none;font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;transition:color .2s}
+  nav ul a:hover{color:var(--rojo)}
+  @media(max-width:760px){nav ul{display:none}}
+
+  /* ---------- HERO ---------- */
+  header{
+    position:relative;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:6rem 1.5rem 4rem;
+    background:
+      linear-gradient(180deg,rgba(10,10,15,.55) 0%,rgba(10,10,15,.75) 60%,var(--negro) 100%),
+      url('assets/hero.jpg') center 30%/cover no-repeat;
+  }
+  header img.logo{width:min(560px,85vw);filter:drop-shadow(0 8px 40px rgba(232,32,26,.45))}
+  header p.tag{
+    margin-top:.5rem;font-size:clamp(1rem,2.5vw,1.4rem);
+    text-transform:uppercase;letter-spacing:.35em;font-weight:600;color:var(--blanco);
+    text-shadow:0 2px 12px rgba(0,0,0,.8);
+  }
+  header p.sub{margin-top:.8rem;color:#d8d8e2;max-width:520px;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+  .cta-row{margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:.55rem;
+    padding:.85rem 1.7rem;border-radius:999px;
+    font-weight:800;font-size:.95rem;text-decoration:none;
+    transition:transform .15s,box-shadow .15s;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-rojo{background:var(--rojo);color:#fff;box-shadow:0 6px 24px rgba(232,32,26,.5)}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px)}
+  .btn svg{width:20px;height:20px;fill:currentColor}
+  .scroll-hint{position:absolute;bottom:1.4rem;left:50%;transform:translateX(-50%);color:var(--gris);font-size:1.6rem;animation:bob 1.8s infinite}
+  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+  /* ---------- SECCIONES ---------- */
+  section{padding:5rem 1.5rem;max-width:1150px;margin:0 auto}
+  .sec-title{font-size:clamp(2.4rem,6vw,3.6rem);color:var(--rojo);text-align:center}
+  .sec-sub{text-align:center;color:var(--gris);margin:-0.2rem 0 2.6rem;font-size:.95rem}
+
+  /* ---------- BANDA / FIGURITAS ---------- */
+  .figus{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.2rem}
+  .figu{
+    background:var(--negro-2);border:1px solid rgba(255,255,255,.07);
+    border-radius:14px;overflow:hidden;text-align:center;
+    transition:transform .2s,border-color .2s,box-shadow .2s;
+  }
+  .figu:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--rojo);box-shadow:0 12px 30px rgba(232,32,26,.25)}
+  .figu img{width:100%;display:block;aspect-ratio:3/4.2;object-fit:cover}
+  .figu .info{padding:.8rem .6rem 1rem}
+  .figu h3{font-size:1.25rem;color:var(--blanco)}
+  .figu p{font-size:.78rem;color:var(--rojo);text-transform:uppercase;letter-spacing:.12em;font-weight:600;margin-top:.15rem}
+
+  /* ---------- REPERTORIO ---------- */
+  #repertorio{max-width:1150px}
+  .sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem}
+  .set{
+    background:linear-gradient(160deg,var(--negro-2),var(--negro-3));
+    border-radius:14px;padding:1.4rem 1.5rem;
+    border-left:5px solid var(--c,var(--rojo));
+    box-shadow:inset 0 0 40px rgba(0,0,0,.4);
+  }
+  .set .set-n{font-size:.7rem;letter-spacing:.25em;color:var(--gris);text-transform:uppercase;font-weight:600}
+  .set h3{font-size:1.7rem;color:var(--c,var(--rojo));text-shadow:0 0 18px color-mix(in srgb,var(--c,var(--rojo)) 55%,transparent);margin:.1rem 0 .8rem}
+  .set ol{list-style:none;counter-reset:tema}
+  .set ol li{
+    counter-increment:tema;
+    padding:.45rem 0;font-size:.92rem;font-weight:600;
+    border-bottom:1px dashed rgba(255,255,255,.08);
+    display:flex;gap:.7rem;align-items:baseline;
+  }
+  .set ol li:last-child{border-bottom:none}
+  .set ol li::before{
+    content:counter(tema,decimal-leading-zero);
+    font-family:'Bebas Neue';color:var(--c,var(--rojo));opacity:.7;font-size:.85rem;
+  }
+
+  /* ---------- GALERÍA ---------- */
+  .galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));grid-auto-rows:200px;gap:.7rem}
+  .galeria a{display:block;overflow:hidden;border-radius:10px;position:relative}
+  .galeria a.tall{grid-row:span 2}
+  .galeria a.wide{grid-column:span 2}
+  @media(max-width:560px){.galeria a.wide{grid-column:span 1}}
+  .galeria img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s,filter .3s}
+  .galeria a:hover img{transform:scale(1.06);filter:brightness(1.1)}
+
+  /* lightbox */
+  #lightbox{
+    position:fixed;inset:0;z-index:200;display:none;
+    align-items:center;justify-content:center;
+    background:rgba(5,5,8,.93);padding:2rem;
+  }
+  #lightbox.open{display:flex}
+  #lightbox img{max-width:92vw;max-height:88vh;border-radius:10px;box-shadow:0 20px 80px rgba(0,0,0,.8)}
+  #lightbox .cerrar{position:absolute;top:1rem;right:1.4rem;font-size:2.4rem;color:#fff;cursor:pointer;background:none;border:none;line-height:1}
+
+  /* ---------- ESCUCHANOS ---------- */
+  .escucha{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:stretch}
+  @media(max-width:860px){.escucha{grid-template-columns:1fr}}
+  .escucha .card{
+    background:var(--negro-2);border:1px solid rgba(255,255,255,.07);
+    border-radius:16px;padding:1.8rem;display:flex;flex-direction:column;gap:1rem;
+  }
+  .escucha .card h3{font-size:1.8rem}
+  .escucha iframe{border-radius:12px;border:0;width:100%;min-height:352px}
+  .yt-card{justify-content:center;align-items:center;text-align:center;background:linear-gradient(160deg,#1a0d0d,#12121a)!important}
+  .yt-card svg{width:74px;height:74px;fill:#ff0000}
+  .yt-card p{color:var(--gris);font-size:.95rem}
+
+  /* ---------- CONTACTO ---------- */
+  #contacto{
+    text-align:center;
+    background:
+      radial-gradient(ellipse at center,rgba(232,32,26,.18) 0%,transparent 65%);
+    max-width:none;
+  }
+  #contacto .inner{max-width:680px;margin:0 auto}
+  #contacto img{width:130px;margin-bottom:1rem;filter:drop-shadow(0 6px 24px rgba(232,32,26,.5))}
+  #contacto h2{font-size:clamp(2.4rem,6vw,3.4rem);color:var(--blanco)}
+  #contacto p{color:var(--gris);margin:.8rem 0 1.8rem}
+  .ig-handle{color:var(--rojo);font-weight:800}
+
+  footer{
+    border-top:1px solid rgba(255,255,255,.08);
+    padding:1.6rem;text-align:center;color:var(--gris);font-size:.8rem;
+  }
+  footer .redes{display:flex;gap:1.2rem;justify-content:center;margin-bottom:.8rem}
+  footer .redes a{color:var(--gris);transition:color .2s}
+  footer .redes a:hover{color:var(--rojo)}
+  footer svg{width:22px;height:22px;fill:currentColor}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="#"><img src="assets/isotipo.png" alt="Perros Rojos"><span>PERROS ROJOS</span></a>
+  <ul>
+    <li><a href="#banda">La Banda</a></li>
+    <li><a href="#repertorio">Repertorio</a></li>
+    <li><a href="#fotos">Fotos</a></li>
+    <li><a href="#escuchanos">Escuchanos</a></li>
+    <li><a href="#contacto">Contrataciones</a></li>
+  </ul>
+</nav>
+
+<header>
+  <img class="logo" src="assets/isologo.png" alt="Perros Rojos">
+  <p class="tag">Música en vivo</p>
+  <p class="sub">Cumbia y cuarteto para que tu fiesta no pare. Casamientos, cumpleaños, eventos y festivales.</p>
+  <div class="cta-row">
+    <a class="btn btn-rojo" href="https://instagram.com/perros_rojos" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1zm0 2c-3.1 0-3.5 0-4.8.1-1.1.1-1.5.2-1.7.3-.4.2-.7.3-.9.6-.3.3-.5.5-.6.9-.1.2-.2.6-.3 1.7-.1 1.3-.1 1.7-.1 4.8s0 3.5.1 4.8c.1 1.1.2 1.5.3 1.7.2.4.3.7.6.9.3.3.5.5.9.6.2.1.6.2 1.7.3 1.3.1 1.7.1 4.8.1s3.5 0 4.8-.1c1.1-.1 1.5-.2 1.7-.3.4-.2.7-.3.9-.6.3-.3.5-.5.6-.9.1-.2.2-.6.3-1.7.1-1.3.1-1.7.1-4.8s0-3.5-.1-4.8c-.1-1.1-.2-1.5-.3-1.7-.2-.4-.3-.7-.6-.9-.3-.3-.5-.5-.9-.6-.2-.1-.6-.2-1.7-.3-1.3-.1-1.7-.1-4.8-.1zm0 3.4a5.1 5.1 0 1 1 0 10.2 5.1 5.1 0 0 1 0-10.2zm0 2a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2zm5.3-3.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>
+      Contratanos
+    </a>
+    <a class="btn btn-ghost" href="#repertorio">Ver repertorio</a>
+  </div>
+  <a class="scroll-hint" href="#banda">▾</a>
+</header>
+
+<!-- ================= LA BANDA ================= -->
+<section id="banda">
+  <h2 class="sec-title">La Banda</h2>
+  <p class="sec-sub">Colección figuritas Mundial 2026 · Perros Rojos FC</p>
+  <div class="figus">
+    <div class="figu"><img src="assets/fig-nico.jpg" alt="Nicolás Agustín Molina"><div class="info"><h3>Nico Molina</h3><p>Voz</p></div></div>
+    <div class="figu"><img src="assets/fig-aylen.jpg" alt="Aylén de la Silva"><div class="info"><h3>Aylén de la Silva</h3><p>Voz</p></div></div>
+    <div class="figu"><img src="assets/fig-seba.jpg" alt="Seba Ribotta"><div class="info"><h3>Seba Ribotta</h3><p>Bajo</p></div></div>
+    <div class="figu"><img src="assets/fig-gabi.jpg" alt="Gabriel Grunewald"><div class="info"><h3>Gabi Grunewald</h3><p>Teclados &amp; Sintes</p></div></div>
+    <div class="figu"><img src="assets/fig-juancruz.jpg" alt="Juan Cruz Montero"><div class="info"><h3>Juan Cruz Montero</h3><p>Percusión</p></div></div>
+    <div class="figu"><img src="assets/fig-grupo.jpg" alt="Perros Rojos — figurita dorada"><div class="info"><h3>Perros Rojos</h3><p>La dorada ⭐</p></div></div>
+  </div>
+</section>
+
+<!-- ================= REPERTORIO ================= -->
+<section id="repertorio">
+  <h2 class="sec-title">Repertorio</h2>
+  <p class="sec-sub">Temporada 2025 · 2026</p>
+  <div class="sets">
+    <div class="set" style="--c:var(--rosa)">
+      <span class="set-n">Set 01</span><h3>Dramatics</h3>
+      <ol><li>Mil Preguntas</li><li>Por el Contrario</li><li>Atorrante</li><li>Frágil</li><li>Corazón Partío</li></ol>
+    </div>
+    <div class="set" style="--c:var(--cian)">
+      <span class="set-n">Set 02</span><h3>Toxic</h3>
+      <ol><li>No Te Vayas</li><li>Paisaje</li><li>Nunca Me Faltes</li><li>Fuiste</li><li>Te Vas</li></ol>
+    </div>
+    <div class="set" style="--c:var(--violeta)">
+      <span class="set-n">Set 03</span><h3>Obse</h3>
+      <ol><li>Con Otra</li><li>No Te Creas Tan Importante</li><li>Persiana Americana</li><li>Adiós Amor</li><li>Oye Mujer</li></ol>
+    </div>
+    <div class="set" style="--c:var(--naranja)">
+      <span class="set-n">Set 04</span><h3>Back to 2010</h3>
+      <ol><li>Dime Si Eres Feliz</li><li>No Lo Engañes Más</li><li>Deja de Llorar</li></ol>
+    </div>
+    <div class="set" style="--c:var(--rojo)">
+      <span class="set-n">Set 05</span><h3>Frenetics</h3>
+      <ol><li>Hablan de Amor</li><li>Vienes y Te Vas</li><li>Me Vas a Extrañar</li><li>Un Finde</li><li>Hoy</li><li>No Te Creas Tan Importante</li><li>Mentirosa</li></ol>
+    </div>
+    <div class="set" style="--c:var(--verde)">
+      <span class="set-n">Set 06</span><h3>Cuartetics</h3>
+      <ol><li>Mentías</li><li>Estaba Aquí Pensando</li><li>Solo Contigo</li><li>El Mismo Aire</li><li>Dueles</li><li>Cuidado Que Te Supero</li></ol>
+    </div>
+    <div class="set" style="--c:var(--amarillo)">
+      <span class="set-n">Set 07</span><h3>Classics</h3>
+      <ol><li>Amores Como el Nuestro</li><li>La Ventanita</li><li>Márchate Ahora</li></ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOTOS ================= -->
+<section id="fotos">
+  <h2 class="sec-title">Fotos</h2>
+  <p class="sec-sub">En vivo y en la previa</p>
+  <div class="galeria">
+    <a href="assets/grupo-escenario.jpg" class="wide"><img src="assets/grupo-escenario.jpg" alt="Perros Rojos en el escenario" loading="lazy"></a>
+    <a href="assets/aylen-live.jpg" class="tall"><img src="assets/aylen-live.jpg" alt="Aylén cantando en vivo" loading="lazy"></a>
+    <a href="assets/seba-bajo.jpg" class="tall"><img src="assets/seba-bajo.jpg" alt="Seba al bajo" loading="lazy"></a>
+    <a href="assets/nico-pandereta.jpg"><img src="assets/nico-pandereta.jpg" alt="Nico con la pandereta" loading="lazy"></a>
+    <a href="assets/gabi-teclas.jpg"><img src="assets/gabi-teclas.jpg" alt="Gabi en los teclados" loading="lazy"></a>
+    <a href="assets/juancruz-percu.jpg" class="tall"><img src="assets/juancruz-percu.jpg" alt="Juan Cruz en la percusión" loading="lazy"></a>
+    <a href="assets/bodas.jpg" class="wide"><img src="assets/bodas.jpg" alt="Show en casamiento" loading="lazy"></a>
+    <a href="assets/aylen-voz.jpg"><img src="assets/aylen-voz.jpg" alt="Aylén a pleno" loading="lazy"></a>
+    <a href="assets/flasheada.jpg" class="tall"><img src="assets/flasheada.jpg" alt="Ensayo con luces" loading="lazy"></a>
+    <a href="assets/plaza.jpg"><img src="assets/plaza.jpg" alt="Show en la plaza" loading="lazy"></a>
+    <a href="assets/otilia.jpg"><img src="assets/otilia.jpg" alt="Show en Otilia" loading="lazy"></a>
+    <a href="assets/grupo-blanco.jpg" class="tall"><img src="assets/grupo-blanco.jpg" alt="La banda de blanco" loading="lazy"></a>
+    <a href="assets/live-grupo.jpg" class="wide"><img src="assets/live-grupo.jpg" alt="Perros Rojos al atardecer" loading="lazy"></a>
+    <a href="assets/seba-bajo2.jpg"><img src="assets/seba-bajo2.jpg" alt="Seba en vivo" loading="lazy"></a>
+    <a href="assets/gabi-teclas2.jpg"><img src="assets/gabi-teclas2.jpg" alt="Gabi en vivo" loading="lazy"></a>
+    <a href="assets/selfie.jpg" class="wide"><img src="assets/selfie.jpg" alt="Selfie de la banda" loading="lazy"></a>
+    <a href="assets/living.jpg"><img src="assets/living.jpg" alt="La previa" loading="lazy"></a>
+  </div>
+</section>
+
+<!-- ================= ESCUCHANOS ================= -->
+<section id="escuchanos">
+  <h2 class="sec-title">Escuchanos</h2>
+  <p class="sec-sub">Spotify y YouTube</p>
+  <div class="escucha">
+    <div class="card">
+      <iframe src="https://open.spotify.com/embed/artist/5lCQ4wkyCBTVKEgAKod1cH?utm_source=generator&theme=0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Perros Rojos en Spotify"></iframe>
+    </div>
+    <a class="card yt-card" href="https://www.youtube.com/@perros_rojos" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+      <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg>
+      <h3>YouTube</h3>
+      <p>Videos en vivo, clips y más.<br>Suscribite al canal <strong style="color:var(--blanco)">@perros_rojos</strong></p>
+      <span class="btn btn-rojo" style="background:#ff0000;box-shadow:0 6px 24px rgba(255,0,0,.4)">Ir al canal</span>
+    </a>
+  </div>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<section id="contacto">
+  <div class="inner">
+    <img src="assets/isotipo.png" alt="Perros Rojos">
+    <h2>¿Tenés una fiesta?</h2>
+    <p>Casamientos, cumpleaños, eventos corporativos y festivales.<br>
+    Escribinos por Instagram a <span class="ig-handle">@perros_rojos</span> y armamos el show.</p>
+    <a class="btn btn-rojo" href="https://instagram.com/perros_rojos" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1zm0 2c-3.1 0-3.5 0-4.8.1-1.1.1-1.5.2-1.7.3-.4.2-.7.3-.9.6-.3.3-.5.5-.6.9-.1.2-.2.6-.3 1.7-.1 1.3-.1 1.7-.1 4.8s0 3.5.1 4.8c.1 1.1.2 1.5.3 1.7.2.4.3.7.6.9.3.3.5.5.9.6.2.1.6.2 1.7.3 1.3.1 1.7.1 4.8.1s3.5 0 4.8-.1c1.1-.1 1.5-.2 1.7-.3.4-.2.7-.3.9-.6.3-.3.5-.5.6-.9.1-.2.2-.6.3-1.7.1-1.3.1-1.7.1-4.8s0-3.5-.1-4.8c-.1-1.1-.2-1.5-.3-1.7-.2-.4-.3-.7-.6-.9-.3-.3-.5-.5-.9-.6-.2-.1-.6-.2-1.7-.3-1.3-.1-1.7-.1-4.8-.1zm0 3.4a5.1 5.1 0 1 1 0 10.2 5.1 5.1 0 0 1 0-10.2zm0 2a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2zm5.3-3.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>
+      Contratanos por Instagram
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="redes">
+    <a href="https://instagram.com/perros_rojos" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1z"/></svg></a>
+    <a href="https://www.youtube.com/@perros_rojos" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg></a>
+    <a href="https://open.spotify.com/intl-es/artist/5lCQ4wkyCBTVKEgAKod1cH" target="_blank" rel="noopener" aria-label="Spotify"><svg viewBox="0 0 24 24"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.5 17.3a.75.75 0 0 1-1 .25c-2.8-1.7-6.4-2.1-10.6-1.2a.75.75 0 1 1-.3-1.5c4.6-1 8.6-.5 11.7 1.4.35.2.45.7.2 1.05zm1.5-3.3a.94.94 0 0 1-1.3.3c-3.2-2-8.2-2.6-12-1.4a.94.94 0 1 1-.5-1.8c4.4-1.3 9.8-.7 13.5 1.6.45.3.6.85.3 1.3zm.1-3.4C15.3 8.3 9 8.1 5.4 9.2a1.12 1.12 0 1 1-.7-2.1c4.2-1.3 11.1-1 15.5 1.6a1.12 1.12 0 0 1-1.1 1.9z"/></svg></a>
+  </div>
+  Perros Rojos · Música en vivo · Cumbia &amp; Cuarteto · 2026
+</footer>
+
+<div id="lightbox">
+  <button class="cerrar" aria-label="Cerrar">×</button>
+  <img src="" alt="">
+</div>
+
+<script>
+  const lb = document.getElementById('lightbox');
+  const lbImg = lb.querySelector('img');
+  document.querySelectorAll('.galeria a').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      lbImg.src = a.href;
+      lb.classList.add('open');
+    });
+  });
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+</script>
+
+</body>
+</html>
